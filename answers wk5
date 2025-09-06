@@ -1,0 +1,48 @@
+# Define the class with appropriate attributes (data members).
+# Example for a Smartphone:
+class Smartphone:
+    # Use constructors to initialize each object with unique values.
+    def __init__(self, brand, model, price):
+        self.brand = brand
+        self.model = model
+        self.price = price
+
+    # Add methods to bring the class to life.
+    def display_info(self):
+        print(f"{self.brand} {self.model} costs ${self.price}")
+
+# Add an inheritance layer to explore polymorphism or encapsulation.
+class GamingSmartphone(Smartphone):
+    def __init__(self, brand, model, price, gpu):
+        super().__init__(brand, model, price)
+        self.gpu = gpu
+
+    def display_gpu(self):
+        print(f"GPU: {self.gpu}")
+
+# Activity 2: Polymorphism Challenge!
+# Create a program that includes animals or vehicles with the same action (like move()).
+class Vehicle:
+    def move(self):
+        pass
+
+class Car(Vehicle):
+    def move(self):
+        print("Driving 🚗")
+
+class Plane(Vehicle):
+    def move(self):
+        print("Flying ✈️")
+
+# Using the classes
+if __name__ == "__main__":
+    phone = Smartphone("Apple", "iPhone 13", 999)
+    phone.display_info()  # Display info of phone
+
+    gaming_phone = GamingSmartphone("Asus", "ROG Phone 5", 1200, "Adreno 650")
+    gaming_phone.display_info()  # Inherited method
+    gaming_phone.display_gpu()   # Subclass method
+
+    vehicles = [Car(), Plane()]
+    for v in vehicles:
+        v.move()  # Polymorphic behavior
